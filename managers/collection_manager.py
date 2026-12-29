@@ -1,7 +1,24 @@
 from pathlib import Path
 
+from localization import translate
 from utils.file_handler import load_json_data, save_json_data
 from utils.input_handler import get_item_index
+
+
+def _translate_status(status: str) -> str:
+    """Return the translated status."""
+
+    status_key = {
+        "pending": "pending",
+        "completed": "completed",
+        "to_buy": "to_buy",
+        "purchased": "purchased",
+    }.get(status)
+
+    if status_key is None:
+        return status
+
+    return translate(status_key)
 
 
 def _display_items(
@@ -12,12 +29,14 @@ def _display_items(
     """Display items from an already loaded dictionary."""
 
     if not items:
-        print(f"No {item_label}s found.")
+        print(translate("no_items_found").format(item_label=item_label))
         return
 
     for number, (name, status) in enumerate(items.items(), start=1):
         mark = "X" if status == statuses[1] else " "
-        print(f"{number}. [{mark}] {name} - {status}")
+        displayed_status = _translate_status(status)
+
+        print(f"{number}. [{mark}] {name} - {displayed_status}")
 
 
 def show_items(
@@ -39,20 +58,20 @@ def add_item(
     """Add a new item to a collection."""
 
     items = load_json_data(file_path)
-    name = input(f"Enter a new {item_label}: ").strip()
+    name = input(translate("enter_new_item").format(item_label=item_label)).strip()
 
     if not name:
-        print("Item cannot be empty.")
+        print(translate("item_cannot_be_empty"))
         return
 
     if any(existing_name.casefold() == name.casefold() for existing_name in items):
-        print("This item already exists.")
+        print(translate("item_already_exists"))
         return
 
     items[name] = statuses[0]
 
     if save_json_data(file_path, items):
-        print("Item added successfully.")
+        print(translate("item_added_successfully"))
 
 
 def toggle_item(
@@ -65,7 +84,7 @@ def toggle_item(
     items = load_json_data(file_path)
 
     if not items:
-        print(f"No {item_label}s found.")
+        print(translate("no_items_found").format(item_label=item_label))
         return
 
     _display_items(items, statuses, item_label)
@@ -83,7 +102,9 @@ def toggle_item(
         items[item_name] = statuses[0]
 
     if save_json_data(file_path, items):
-        print(f"{item_label.capitalize()} status updated.")
+        print(
+            translate("item_status_updated").format(item_label=item_label.capitalize())
+        )
 
 
 def delete_item(
@@ -96,7 +117,7 @@ def delete_item(
     items = load_json_data(file_path)
 
     if not items:
-        print(f"No {item_label}s found.")
+        print(translate("no_items_found").format(item_label=item_label))
         return
 
     _display_items(items, statuses, item_label)
@@ -110,7 +131,11 @@ def delete_item(
     del items[item_name]
 
     if save_json_data(file_path, items):
-        print(f"{item_label.capitalize()} deleted successfully.")
+        print(
+            translate("item_deleted_successfully").format(
+                item_label=item_label.capitalize()
+            )
+        )
 
 
 def clear_completed_items(
@@ -123,17 +148,22 @@ def clear_completed_items(
     items = load_json_data(file_path)
 
     if not items:
-        print(f"No {item_label}s found.")
+        print(translate("no_items_found").format(item_label=item_label))
         return
 
     completed_items = [name for name, status in items.items() if status == statuses[1]]
 
     if not completed_items:
-        print(f"No completed {item_label}s found.")
+        print(translate("no_completed_items_found").format(item_label=item_label))
         return
 
     for name in completed_items:
         del items[name]
 
     if save_json_data(file_path, items):
-        print(f"{len(completed_items)} completed {item_label}(s) deleted.")
+        print(
+            translate("completed_items_deleted").format(
+                count=len(completed_items),
+                item_label=item_label,
+            )
+        )
