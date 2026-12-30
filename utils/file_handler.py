@@ -69,6 +69,7 @@ def save_json_data(file_path: Path, data: dict) -> bool:
         return False
 
 
+
 def load_text_list(file_path: Path) -> list[str]:
     """Load text lines from a file."""
 
@@ -80,8 +81,13 @@ def load_text_list(file_path: Path) -> list[str]:
 
         return [line.strip() for line in content.splitlines() if line.strip()]
 
-    except (OSError, UnicodeDecodeError):
+    except UnicodeDecodeError:
+        _create_backup(file_path)
         return []
+
+    except OSError:
+        return []
+
 
 
 def save_text_list(file_path: Path, items: list[str]) -> bool:

@@ -1,4 +1,7 @@
+
 from config import SHOPPING_STATUSES
+from localization import translate
+
 from managers.collection_manager import (
     show_items,
     add_item,
@@ -9,20 +12,40 @@ from managers.collection_manager import (
 
 
 def show_shopping_items(file_path):
-    show_items(file_path, SHOPPING_STATUSES, "shopping item")
+    show_items(
+        file_path,
+        SHOPPING_STATUSES,
+        translate("shopping_item_label")
+    )
 
 
 def add_shopping_item(file_path):
-    add_item(file_path, SHOPPING_STATUSES, "shopping item")
+    add_item(
+        file_path,
+        SHOPPING_STATUSES,
+        translate("shopping_item_label")
+    )
 
 
 def toggle_shopping_item(file_path):
-    toggle_item(file_path, SHOPPING_STATUSES, "shopping item")
+    toggle_item(
+        file_path,
+        SHOPPING_STATUSES,
+        translate("shopping_item_label")
+    )
 
 
 def delete_shopping_item(file_path):
-    delete_item(file_path, SHOPPING_STATUSES, "shopping item")
+    delete_item(
+        file_path,
+        SHOPPING_STATUSES,
+        translate("shopping_item_label")
+    )
 
 
 def clear_purchased_items(file_path):
-    clear_completed_items(file_path, SHOPPING_STATUSES, "shopping item")
+    clear_completed_items(
+        file_path,
+        SHOPPING_STATUSES,
+        translate("shopping_item_label")
+    )

@@ -1,7 +1,40 @@
+
+import os
+import sys
 from pathlib import Path
 
+
 # Project directories
-BASE_DIR = Path(__file__).resolve().parent
+if getattr(sys, "frozen", False):
+    if sys.platform == "win32":
+        BASE_DIR = (
+            Path(os.environ.get("LOCALAPPDATA", Path.home()))
+            / "PersonalNotesManager"
+        )
+
+    elif sys.platform == "darwin":
+        BASE_DIR = (
+            Path.home()
+            / "Library"
+            / "Application Support"
+            / "PersonalNotesManager"
+        )
+
+    else:
+        BASE_DIR = (
+            Path(
+                os.environ.get(
+                    "XDG_DATA_HOME",
+                    Path.home() / ".local" / "share",
+                )
+            )
+            / "personal-notes-manager"
+        )
+
+else:
+    BASE_DIR = Path(__file__).resolve().parent
+
+
 DATA_DIR = BASE_DIR / "data"
 
 

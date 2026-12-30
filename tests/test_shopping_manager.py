@@ -119,3 +119,28 @@ def test_clear_purchased_items(monkeypatch, tmp_path):
     assert captured["file_path"] == file_path
     assert captured["statuses"] == SHOPPING_STATUSES
     assert captured["item_label"] == "shopping item"
+
+
+
+def test_shopping_item_label_turkish(monkeypatch, tmp_path):
+    from managers import shopping_manager
+    from localization import set_language
+
+    captured = {}
+
+    def fake_show_items(file_path, statuses, item_label):
+        captured["item_label"] = item_label
+
+    monkeypatch.setattr(
+        shopping_manager,
+        "show_items",
+        fake_show_items,
+    )
+
+    set_language("tr")
+
+    try:
+        show_shopping_items(tmp_path / "shopping.txt")
+        assert captured["item_label"] == "alışveriş ürünü"
+    finally:
+        set_language("en")

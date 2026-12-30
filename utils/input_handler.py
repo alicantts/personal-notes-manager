@@ -1,3 +1,4 @@
+
 from localization import translate
 
 
@@ -12,7 +13,7 @@ def get_item_index(item_count: int) -> int:
 
     choice = input(translate("enter_item_number")).strip()
 
-    if not choice.isdigit():
+    if not choice.isdecimal():
         print(translate("invalid_number"))
         return -1
 

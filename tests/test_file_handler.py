@@ -310,3 +310,21 @@ def test_initialize_data_files_error(tmp_path, monkeypatch, capsys):
     captured = capsys.readouterr()
 
     assert "Error initializing data files" in captured.out
+
+
+
+def test_load_text_list_invalid_encoding_creates_backup(tmp_path):
+    file_path = tmp_path / "reminders.txt"
+    original_content = b"\xff\xfe\x80\x81"
+
+    file_path.write_bytes(original_content)
+
+    result = load_text_list(file_path)
+
+    backup_path = file_path.with_suffix(".bak")
+
+    assert result == []
+    assert backup_path.exists()
+    assert backup_path.read_bytes() == original_content
+    assert not file_path.exists()
+

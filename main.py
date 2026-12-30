@@ -186,5 +186,41 @@ def main() -> None:
     print(translate("thank_you"))
 
 
+
+def run_application() -> None:
+    """Run the application and handle graceful interruptions."""
+
+    try:
+        main()
+    except (KeyboardInterrupt, EOFError):
+        print(f"\n{translate('goodbye')}")
+
+
 if __name__ == "__main__":
-    main()
+    run_application()
+
+
+
+import pytest
+
+
+@pytest.mark.parametrize(
+    "exception",
+    [KeyboardInterrupt, EOFError],
+)
+def test_run_application_handles_interruptions(
+    monkeypatch,
+    capsys,
+    exception,
+):
+    def interrupted_main():
+        raise exception
+
+    monkeypatch.setattr(app, "main", interrupted_main)
+
+    app.run_application()
+
+    output = capsys.readouterr().out
+
+    assert "Exiting the application safely." in output
+
