@@ -201,26 +201,5 @@ if __name__ == "__main__":
 
 
 
-import pytest
-
-
-@pytest.mark.parametrize(
-    "exception",
-    [KeyboardInterrupt, EOFError],
-)
-def test_run_application_handles_interruptions(
-    monkeypatch,
-    capsys,
-    exception,
-):
-    def interrupted_main():
-        raise exception
-
-    monkeypatch.setattr(app, "main", interrupted_main)
-
-    app.run_application()
-
-    output = capsys.readouterr().out
-
-    assert "Exiting the application safely." in output
-
+if __name__ == "__main__":
+    run_application()

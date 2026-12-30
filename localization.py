@@ -56,6 +56,7 @@ TRANSLATIONS = {
         "enter_item_number": "Öğe numarasını girin: ",
         "invalid_number": "Lütfen geçerli bir sayı girin.",
         "item_out_of_range": "Öğe numarası geçerli aralıkta değil.",
+        "goodbye": "Uygulamadan güvenli şekilde çıkılıyor.",
     },
     "en": {
         # Main menus
@@ -114,6 +115,7 @@ TRANSLATIONS = {
         "enter_item_number": "Enter item number: ",
         "invalid_number": "Please enter a valid number.",
         "item_out_of_range": "Item number is out of range.",
+        "goodbye": "Exiting the application safely.",
     },
 }
 
