@@ -1,5 +1,5 @@
 import main as app
-
+import pytest
 
 def test_main_initializes_data_files(monkeypatch):
     initialized = {}
@@ -230,3 +230,15 @@ def test_reminder_manager_invalid_option(monkeypatch, capsys):
     app.run_reminder_manager()
 
     assert "Invalid option. Please try again." in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("exception", [KeyboardInterrupt, EOFError])
+def test_run_application_handles_interruptions(monkeypatch, capsys, exception):
+    def interrupted_main():
+        raise exception
+
+    monkeypatch.setattr(app, "main", interrupted_main)
+
+    app.run_application()
+
+    assert "Exiting the application safely." in capsys.readouterr().out
